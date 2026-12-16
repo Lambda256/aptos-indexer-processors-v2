@@ -68,8 +68,6 @@ futures-util = "0.3.30"
 gcloud-sdk = { version = "0.20.4", features = [
     "google-cloud-bigquery-storage-v1",
 ] }
-google-cloud-googleapis = "0.10.0"
-google-cloud-pubsub = "0.18.0"
 google-cloud-storage = "0.13.0"
 hex = "0.4.3"
 hyper = { version = "0.14.18", features = ["full"] }
