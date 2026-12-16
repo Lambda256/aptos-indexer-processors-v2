@@ -17,9 +17,19 @@ on:
 
 jobs:
   Integration-tests:
-    runs-on: runs-on,runner=2cpu-linux-x64,run-id=${{ github.run_id }}
+    # [Lambda] Upstream uses `runs-on` self-hosted runners, which this org does not
+    # have, so the job only sat queued until it timed out. Use GitHub-hosted runners.
+    runs-on: ubuntu-latest
 
     steps:
+      # GitHub-hosted runners have ~14GB free; the Rust test build needs more headroom.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h /
+
       - name: Checkout code
         uses: actions/checkout@v4
         with:
