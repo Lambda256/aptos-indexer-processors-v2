@@ -1,3 +1,6 @@
+// Copyright (c) Aptos Foundation
+// Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE
+
 use crate::parquet_processors::ParquetTypeEnum;
 use anyhow::Result;
 use aptos_indexer_processor_sdk::{
@@ -95,7 +98,7 @@ where
                 return Err(ProcessorError::ProcessError {
                     message: format!(
                         "Gap detected for {:?} starting from version: {}",
-                        &parquet_type.to_string(),
+                        parquet_type.to_string(),
                         current_metadata.start_version
                     ),
                 });
