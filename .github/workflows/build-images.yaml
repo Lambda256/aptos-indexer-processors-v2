@@ -1,11 +1,10 @@
 name: "Build Docker Images"
 on:
+  # [Lambda] Automatic runs on pull_request / push to main are disabled: we do not
+  # use these images, and the `runs-on` self-hosted runners below are not
+  # available in this org, so the job only sits queued until it times out.
   # Allow us to run this specific workflow without a PR
   workflow_dispatch:
-  pull_request:
-  push:
-    branches:
-      - main
 
 # cancel redundant builds
 concurrency:

@@ -1,5 +1,8 @@
 #!/bin/sh
 
+# Copyright (c) Aptos Foundation
+# Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE
+
 # This assumes you have already installed cargo-sort:
 # cargo install cargo-sort
 #
@@ -25,10 +28,18 @@ fi
 set -e
 set -x
 
-cargo +nightly xclippy
+# Ensure all source files have the correct license header.
+python3 scripts/check_license.py $CHECK_ARG
 
-# We require the nightly build of cargo fmt
-# to provide stricter rust formatting.
+# Run clippy on the pinned STABLE toolchain (from rust-toolchain.toml), NOT
+# nightly. Latest-nightly rustc intermittently segfaults (SIGSEGV) while
+# compiling some crates (e.g. the aptos-indexer-test-transactions git dep) and
+# introduces brand-new lints without warning, both of which break CI spuriously.
+# Stable clippy is deterministic and matches the toolchain the code is built with.
+cargo xclippy
+
+# We require the nightly build of cargo fmt to provide stricter rust formatting
+# (rustfmt.toml uses nightly-only options like imports_granularity/group_imports).
 cargo +nightly fmt $CHECK_ARG
 
 # Once cargo-sort correctly handles workspace dependencies,

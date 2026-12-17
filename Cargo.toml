@@ -26,10 +26,10 @@ anyhow = "1.0.102"
 # https://github.com/aptos-labs/aptos-indexer-processors/pull/325
 # Do NOT enable the testing_framework feature here, it is conditionally enabled as a dev dependency
 # in the integration-tests/Cargo.toml file.
-aptos-indexer-processor-sdk = { git = "https://github.com/aptos-labs/aptos-indexer-processor-sdk.git", tag = "aptos-indexer-processor-sdk-v2.2.1", features = [
+aptos-indexer-processor-sdk = { git = "https://github.com/aptos-labs/aptos-indexer-processor-sdk.git", tag = "aptos-indexer-processor-sdk-v2.3.0", features = [
     "postgres_partial",
 ] }
-aptos-indexer-test-transactions = { git = "https://github.com/aptos-labs/aptos-core.git", rev = "beb39c01fe275bfe1c275e0777a10f2521b858b0" }
+aptos-indexer-test-transactions = { git = "https://github.com/aptos-labs/aptos-core.git", rev = "5a42c96be3ac94ef85ab6e53b618390dd343852f" }
 assert-json-diff = "2.0.2"
 async-trait = "0.1.89"
 backtrace = "0.3.76"
@@ -61,14 +61,13 @@ diesel_migrations = { version = "2.3.1", features = ["postgres"] }
 dirs = "5.0.1"
 downcast-rs = "1.2.1"
 enum_dispatch = "0.3.13"
+failpoints = "0.2.0"
 field_count = "0.1.1"
 futures = "0.3.30"
 futures-util = "0.3.30"
 gcloud-sdk = { version = "0.20.4", features = [
     "google-cloud-bigquery-storage-v1",
 ] }
-google-cloud-googleapis = "0.10.0"
-google-cloud-pubsub = "0.18.0"
 google-cloud-storage = "0.13.0"
 hex = "0.4.3"
 hyper = { version = "0.14.18", features = ["full"] }
@@ -76,6 +75,7 @@ itertools = "0.12.1"
 json-structural-diff = "0.1.0"
 lazy_static = "1.5.0"
 log = "0.4.29"
+lz4_flex = { version = "0.11.3", features = ["frame"] }
 mockall = "0.12.1"
 
 # Postgres SSL support
@@ -95,6 +95,7 @@ postgres-native-tls = "0.5.2"
 processor = { path = "processor" }
 prometheus = { version = "0.13.3", default-features = false }
 prost = { version = "0.13.4", features = ["no-recursion-limit"] }
+prost-build = "0.13.4"
 prost-types = "0.13.4"
 # Keep it compatible with the aptos-core version.
 rayon = "1.11.0"

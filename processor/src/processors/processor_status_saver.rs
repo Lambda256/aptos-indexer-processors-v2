@@ -1,3 +1,6 @@
+// Copyright (c) Aptos Foundation
+// Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE
+
 use crate::{
     config::{
         indexer_processor_config::IndexerProcessorConfig,
@@ -392,6 +395,7 @@ mod tests {
                 transaction_filter: None,
                 backup_endpoints: vec![],
             },
+            progress_health_config: None,
         }
     }
 

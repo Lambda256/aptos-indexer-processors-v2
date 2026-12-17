@@ -1,5 +1,5 @@
-// Copyright © Aptos Foundation
-// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) Aptos Foundation
+// Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE
 
 use super::account_restoration_utils::KeyRotationToPublicKeyEvent;
 use crate::{
@@ -299,6 +299,8 @@ fn any_public_key_to_serialized_string(key: &AnyPublicKey) -> String {
         },
         AnyPublicKeyEnum::Keyless => {},
         AnyPublicKeyEnum::FederatedKeyless => {},
+        // TODO: Add the correct BCS length prefix once the public key size is confirmed.
+        AnyPublicKeyEnum::SlhDsaSha2128s => {},
         AnyPublicKeyEnum::Unspecified => {
             tracing::warn!("Unspecified public key type not supported");
         },
